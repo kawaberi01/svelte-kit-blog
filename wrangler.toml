@@ -1,0 +1,21 @@
+name = "sveltekit-blog"
+main = ".svelte-kit/output/server/index.js"
+compatibility_date = "2024-01-01"
+
+[assets]
+directory = ".svelte-kit/output/client"
+binding = "ASSETS"
+
+# 環境変数の設定例（実際の値は Cloudflare Dashboard で設定）
+[vars]
+# NOTION_TOKEN = "your_notion_token_here"
+# NOTION_DATABASE_ID = "your_database_id_here" 
+# NOTION_PROFILE_PAGE_ID = "your_profile_page_id_here"
+
+[env.production]
+name = "sveltekit-blog-production"
+vars = { ENVIRONMENT = "production" }
+
+[env.staging]
+name = "sveltekit-blog-staging"
+vars = { ENVIRONMENT = "staging" }

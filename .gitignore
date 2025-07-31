@@ -1,0 +1,35 @@
+# Node.js
+node_modules/
+npm-debug.log*
+.npm
+.yarn-integrity
+.yarn/cache
+.yarn/unplugged
+.pnp.*
+
+# SvelteKit
+.svelte-kit/
+build/
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Other
+.env
+coverage/
+.nyc_output/
+
+# AI
+.claude/
+.claude_workflow
+.kiro/
+CLAUDE.md
