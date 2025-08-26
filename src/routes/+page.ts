@@ -1,4 +1,4 @@
-import { getAllPosts } from '$lib/notion';
+import { dataStore } from '$lib/data';
 import { paginatePosts } from '$lib/utils';
 import { POSTS_PER_PAGE } from '$lib/constants';
 import type { PageLoad } from './$types';
@@ -6,21 +6,21 @@ import type { PageLoad } from './$types';
 export const load: PageLoad = async ({ url }) => {
 	try {
 		const page = Number(url.searchParams.get('page')) || 1;
-		
+
 		// 全ての記事を取得
-		const allPosts = await getAllPosts();
-		
+		const allPosts = await dataStore.getAllPosts();
+
 		// ページネーション処理
 		const paginationResult = paginatePosts(allPosts, page, POSTS_PER_PAGE);
-		
+
 		// 404チェック
 		if (page > paginationResult.totalPages && paginationResult.totalPages > 0) {
 			throw new Error('Page not found');
 		}
-		
+
 		// 注目記事を取得（最初のページのみ）
-		const featuredPost = page === 1 ? allPosts.find(post => post.featured) : null;
-		
+		const featuredPost = page === 1 ? allPosts.find((post) => post.featured) : null;
+
 		return {
 			posts: paginationResult.posts,
 			featuredPost,

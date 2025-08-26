@@ -1,9 +1,9 @@
-import { getAllPosts } from '$lib/notion';
+import { dataStore } from '$lib/data';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async () => {
 	try {
-		const posts = await getAllPosts();
+		const posts = await dataStore.getAllPosts();
 		const baseUrl = 'https://your-domain.com'; // 実際のドメインに変更してください
 
 		const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
