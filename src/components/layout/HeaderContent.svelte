@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { getDatabase } from '$lib/notion';
+	import { dataStore } from '$lib/data';
 	import type { DatabaseInfo } from '$lib/types';
-	
+
 	let databaseInfo: DatabaseInfo | null = null;
 	let loading = true;
-	
+
 	onMount(async () => {
 		try {
-			databaseInfo = await getDatabase();
+			databaseInfo = await dataStore.getDatabase();
 		} catch (error) {
 			console.error('Failed to load database info:', error);
 		} finally {
@@ -35,9 +35,7 @@
 	{:else}
 		<div class="flex items-center space-x-1 text-xl">
 			<span class="text-2xl inline-block mb-1">📝</span>
-			<span class="inline-block font-semibold text-gray-900 dark:text-white">
-				SvelteKit Blog
-			</span>
+			<span class="inline-block font-semibold text-gray-900 dark:text-white"> SvelteKit Blog </span>
 		</div>
 	{/if}
 </div>

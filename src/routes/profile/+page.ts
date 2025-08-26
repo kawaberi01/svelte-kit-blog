@@ -1,10 +1,10 @@
-import { getProfile } from '$lib/notion';
+import { dataStore } from '$lib/data';
 import type { PageLoad } from './$types';
 
 export const load: PageLoad = async () => {
 	try {
-		const profile = await getProfile();
-		
+		const profile = await dataStore.getProfile();
+
 		return {
 			profile
 		};

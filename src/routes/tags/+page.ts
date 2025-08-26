@@ -1,12 +1,12 @@
-import { getAllPosts } from '$lib/notion';
+import { dataStore } from '$lib/data';
 import { getAllTags } from '$lib/utils';
 import type { PageLoad } from './$types';
 
 export const load: PageLoad = async () => {
 	try {
-		const allPosts = await getAllPosts();
+		const allPosts = await dataStore.getAllPosts();
 		const tags = getAllTags(allPosts);
-		
+
 		return {
 			tags,
 			totalPosts: allPosts.length
